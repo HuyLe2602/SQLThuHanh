@@ -1,0 +1,25 @@
+1.Learned how to use FOREIGN KEY
+
+2.AUTO_INCREMENT is an attribute that helps an integer column automatically increase its value when a new record is added
+
+3.Insert data corresponding to the columns, except for the column automatically created by AUTO_INCREMENT, by using:
+INSERT INTO "table_name" (column) VALUES (data corresponding to the table);
+
+4.Delete data:
+DELETE FROM "table_name" WHERE "primary key value";
+
+
+Delete by condition:
+DELETE FROM "table_name" WHERE "primary key value";
+
+Delete all:
+DELETE FROM "table_name";
+or
+DELETE * FROM "table_name";
+
+
+5.SELECT is used to choose data that meets certain conditions, and the result will create a table. You can select columns from multiple tables:
+SELECT "column1", "column2" FROM "table_name";
+
+
+6.Still don’t understand export data and import
