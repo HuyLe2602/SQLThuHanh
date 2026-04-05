@@ -1,0 +1,33 @@
+1.SELECT DISTINCT is used to choose a dataset without duplicates.
+
+2.Only datasets that satisfy the WHERE clause will be displayed (similar to if).
+
+3.SELECT FROM "table" WHERE "column" condition (example: = < > <>) "want to find".
+
+4.UPDATE is used to update records when data needs to be changed
+UPDATE "table_name" 
+SET column_name = new_value
+WHERE condition;
+If you don’t use the WHERE clause, the entire table will have the same new value.
+
+5.The AND operator is used to connect two conditions, and both must be satisfied for SELECT to return a value
+SELECT column1, column2, ...
+FROM table_name
+WHERE condition1 AND condition2 AND condition3 ... ;
+
+6.The OR operator is similar to AND, but only one of the conditions needs to be satisfied for a value to be returned
+SELECT column1, column2, ...
+FROM table_name
+WHERE condition1 OR condition2 OR condition3 ... ;
+
+7.NOT = <> and these operators can be combined together.
+
+8.ORDER BY by default sorts in ascending order; if you want descending order, add DESC after the column you want to sort
+SELECT column_name
+FROM table_name
+ORDER BY column_name DESC;
+
+9.SELECT TOP is used to select the first rows that satisfy the SELECT condition
+SELECT TOP number PERCENT column_name(s)
+FROM table_name
+WHERE condition;
