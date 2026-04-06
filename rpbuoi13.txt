@@ -1,0 +1,122 @@
+1.NULL means no value, while NOT NULL means the column does not accept NULL values. To check, use IS NULL
+
+2LIKE is used with WHERE to search, usually with two wildcards: % and _
+
+% represents 0, 1, or many characters.
+
+_ represents exactly 1 character.
+
+SELECT column1, column2
+FROM table_name
+WHERE column LIKE pattern;
+
+
+LIKE 'a%' → starts with character a
+
+LIKE '%a' → ends with character a
+
+LIKE '%or%' → contains or anywhere
+
+LIKE '_r%' → r is the second character
+
+LIKE 'a_%_%' → starts with a and has at least 3 characters
+
+LIKE 'a%o' → starts with a and ends with o
+
+
+3. MIN and MAX are used to find the smallest/largest value in a column.
+
+SELECT MIN/MAX(column_name)
+FROM table_name
+WHERE condition;
+
+4. COUNT counts records that satisfy a condition.
+AVG returns the average of numeric values.
+SUM calculates the total of numeric values.
+They are combined with SELECT similar to MIN/MAX.
+
+5. To search with multiple conditions, use a list:
+	 
+SELECT * FROM customer
+WHERE city LIKE'[bsp]%';
+
+The list here refers to the conditions inside []
+
+ex:
+-[bsp] → starts with b, s, or p or [a-c] strat with a to c
+
+Negation: [!bsp] or WHERE city NOT LIKE '[bsp]'
+
+6.IN is used with WHERE (instead of multiple ORs):
+
+SELECT column_name(s)
+FROM table_name
+WHERE column_name IN (value1,value2,...);
+
+or 
+
+WHERE column_name IN (SELECT STATEMENT);
+
+and negation add NOT in front of BETWEEN
+
+7.BETWEEN is used with WHERE:
+
+SELECT column_name
+FROM table_name
+
+WHERE colummn_name BETWEEN value1 AND value2
+Negation: NOT BETWEEN.
+Works with numbers, text, or dates.
+
+
+8.Alias is a temporary name for columns or tables, existing only during query execution, making them easier to read.
+
+SELECT colum_name AS alias_name
+FROM table_name;
+
+change table name:
+SELECT column_name(s)
+FROM table_name AS alias_name;
+
+Aliases with spaces are often enclosed in []
+It is possible to combine multiple columns together and assign them a single alias if they share similar characteristics.
+
+Useful when:
+
+-Querying multiple tables
+
+-Using functions
+
+-Column names are long or complex
+
+-Combining multiple columns into one alias
+
+9. Joins connect common attributes between tables, usually primary and foreign keys:
+
+-INNER JOIN (intersection of two tables):
+
+SELECT column_name
+FROM table1
+INNER JOIN table2 ON table1.column_name= table2.column_name;
+
+For 3 tables, one acts as a “bridge” connecting the others.
+
+-LEFT JOIN (all records from left table + matching records from right):
+
+SELECT column_name
+FROM table1
+LEFT JOIN table2 ON table1.column_name = table2.column_name;
+
+-RIGHT JOIN is similar, just reversed and kể cả the format is the same, just replace LEFT with RIGHT
+
+-FULL OUTER JOIN returns all data from both tables; as long as the two tables share at least one common value, it will return the record.
+
+-SELF JOIN (joining a table to itself):
+
+SELECT column_name
+FROM table T1, table T2
+WHERE codition;
+
+Here, T1 and T2 are aliases for the same table when performing the self join.
+
+
