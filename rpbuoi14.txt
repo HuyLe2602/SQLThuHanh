@@ -1,0 +1,20 @@
+1. GROUP BY is used to calculate result sets according to one or more columns and goes with methods such as COUNT, MIN, MAX, SUM, AVG.
+
+SELECT column1, aggregate_function(column2), column3, ...
+FROM table_name
+WHERE condition
+GROUP BY column1, column3
+ORDER BY column_name;
+
+You can sort ascending/descending using ORDER BY.
+
+2. HAVING is used to filter the results of GROUP BY based on aggregate functions. HAVING filters groups after aggregation has been performed.
+
+
+
+SELECT column1, aggregate_function(column2), column3, ...
+FROM table_name
+WHERE condition
+GROUP BY column1, column3
+HAVING condition -- The condition on grouped data
+ORDER BY column_name;
